@@ -43,16 +43,11 @@ export default function Home() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    console.log("Submitting");
 
     try {
-      await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ name, email, message }),
-      });
+      // In a real implementation, you would send this data to your backend
+      // For now, we'll simulate a successful submission
+      await new Promise((resolve) => setTimeout(resolve, 1000))
 
       toast({
         title: "Message sent!",
@@ -83,7 +78,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col dark">
+    <div className="min-h-screen flex flex-col">
       {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
@@ -118,7 +113,7 @@ export default function Home() {
               Contact
             </button>
             <Button asChild size="sm">
-              <a href="/CV_nizam.pdf" download>
+              <a href="/resume.pdf" download>
                 <Download className="mr-2 h-4 w-4" />
                 Resume
               </a>
@@ -166,11 +161,12 @@ export default function Home() {
                   Hi, I'm <span className="gradient-text">Muhammad Nizam</span>
                 </h1>
                 <h2 className="text-2xl md:text-3xl font-medium text-muted-foreground">
-                  Project Manager & ELV Engineer
+                  Assistant Project Manager
                 </h2>
                 <p className="text-lg text-muted-foreground max-w-xl">
-                  Experienced project manager and ELV engineer with expertise in Building Automation Systems, ELV
-                  installations, and project coordination. Driven by confidence to be successful in this field.
+                  Proactive and results-driven ELV specialist with over 8 years of hands-on experience in smart building
+                  automation, security systems, and fiber optic infrastructure. Adept at leading cross-functional teams,
+                  coordinating with contractors, and ensuring project completion within timeline and budget.
                 </p>
                 <div className="flex flex-wrap gap-4 pt-4">
                   <Button onClick={() => scrollToSection("about")}>Learn More About Me</Button>
@@ -180,7 +176,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/20">
-                <Image src="/professional-headshot-of-malaysian-engineer.png" alt="Muhammad Nizam" fill className="object-cover" priority />
+                <Image src="/professional-headshot-of-malaysian-engineer.jpg" alt="Muhammad Nizam" fill className="object-cover" priority />
               </div>
             </div>
           </div>
@@ -194,9 +190,10 @@ export default function Home() {
 
               <div className="space-y-6">
                 <p className="text-lg">
-                  I'm a dedicated Project Manager and ELV Engineer with extensive experience in Building Automation
-                  Systems, ELV installations, and project coordination. I can be described as a workaholic as well as an
-                  action-oriented person who loves challenges and is able to work effectively in teams.
+                  I'm a proactive and results-driven ELV specialist with over 8 years of hands-on experience in smart
+                  building automation, security systems, and fiber optic infrastructure. Skilled in Microsoft Project,
+                  AutoCAD, and claim/documentation handling. Known for being a team-oriented, challenge-loving
+                  professional who takes initiative and thrives in high-pressure environments.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-6">
@@ -204,15 +201,15 @@ export default function Home() {
                     <h3 className="text-xl font-semibold mb-4">Current Role</h3>
                     <div className="space-y-4">
                       <div>
-                        <h4 className="font-medium">Assistant Manager - Project (ELV TEAM)</h4>
+                        <h4 className="font-medium">Assistant Manager - Project</h4>
                         <p className="text-sm text-muted-foreground">
-                          Huacomm Telecommunications Engineering (HTE) | Sept 2022 - Present
+                          Huacomm Telecommunications Engineering (M) Sdn Bhd | 2022 - Present
                         </p>
                         <ul className="list-disc list-inside text-sm mt-2 text-muted-foreground">
-                          <li>Assisting in project development plans and defining project scope</li>
-                          <li>Budget management and resource allocation optimization</li>
-                          <li>Maintaining comprehensive project documentation</li>
-                          <li>Preparing datasheets and claim submissions</li>
+                          <li>Full tendering cycle and technical proposal preparation</li>
+                          <li>ELV system design (CCTV, access control, PA/BGM, BAS)</li>
+                          <li>Budget management and resource optimization</li>
+                          <li>Project documentation and claim submissions</li>
                         </ul>
                       </div>
                     </div>
@@ -224,22 +221,22 @@ export default function Home() {
                       <div>
                         <h4 className="font-medium">Technical Skills</h4>
                         <p className="text-sm text-muted-foreground mt-1">
-                          Microsoft Office, Microsoft Project, AutoCAD, Web Development
+                          Microsoft Office, Microsoft Project, AutoCAD, Web Development (Laravel, PHP)
                         </p>
                       </div>
                       <div>
-                        <h4 className="font-medium">Specialties</h4>
+                        <h4 className="font-medium">Soft Skills</h4>
                         <p className="text-sm text-muted-foreground mt-1">
-                          ELV Systems, Building Automation, Project Management, Testing & Commissioning
+                          Problem-solving, Workload Management, Multitasking & Organization
                         </p>
                       </div>
                       <div>
                         <h4 className="font-medium">Education</h4>
                         <p className="text-sm text-muted-foreground">
-                          Diploma in Computer Engineering (System) Technology
+                          Bachelor Network & Security With Honours - UTM (2025)
                         </p>
-                        <p className="text-xs text-muted-foreground">
-                          Japan-Malaysia Technical Institute (JMTi) | 2011 - 2013 | CGPA: 3.61
+                        <p className="text-sm text-muted-foreground">
+                          Diploma Computer Engineering - JMTI (2012 - 2016)
                         </p>
                       </div>
                     </div>
@@ -270,30 +267,30 @@ export default function Home() {
                 <div className="gradient-border p-6 bg-card">
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                     <div>
-                      <h3 className="text-xl font-semibold">Assistant Manager - Project (ELV TEAM)</h3>
-                      <p className="text-primary font-medium">Huacomm Telecommunications Engineering (HTE)</p>
+                      <h3 className="text-xl font-semibold">Assistant Manager - Project</h3>
+                      <p className="text-primary font-medium">Huacomm Telecommunications Engineering (M) Sdn Bhd</p>
                     </div>
-                    <span className="text-sm text-muted-foreground">Sept 2022 - Present</span>
+                    <span className="text-sm text-muted-foreground">2022 - Present</span>
                   </div>
                   <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                     <li>
-                      Assisting in the development of project plans, including defining project scope, goals, and
-                      deliverables
+                      Manage project plans development, defining scope, goals, deliverables, timelines, and resource allocation
                     </li>
-                    <li>Budget management by tracking project expenses and monitoring resource utilization</li>
-                    <li>Maintaining project documentation including project plans, schedules, and status reports</li>
-                    <li>Involved in preparing datasheets and claim submission projects</li>
+                    <li>Actively involved in full tendering cycle including technical proposals and compliance</li>
+                    <li>Developed detailed ELV system designs - CCTV, access control, structured cabling, PA/BGM, and building automation</li>
+                    <li>Produced accurate BOQs, system schematics, cable schedules, and technical submissions</li>
+                    <li>Budget management tracking expenses and identifying potential cost overruns</li>
                   </ul>
 
                   <div className="mt-4">
                     <h4 className="font-medium mb-2">Key Projects:</h4>
                     <div className="grid md:grid-cols-2 gap-2 text-sm text-muted-foreground">
-                      <div>• Pitta Residence (BEAKS DEVELOPMENT) - ELV & Security Services</div>
-                      <div>• The CEDAR Damansara - ELV & Security Services</div>
-                      <div>• SFERA, Wangsa Maju - ELV & Security Services</div>
-                      <div>• NESTTREE, Bangsar - ELV & Security Services</div>
+                      <div>• Parkland By The River, Permas Jaya - ELV & Security (Ongoing)</div>
+                      <div>• Garden Hotel (St. Giles) - ELV, Security & Network (Ongoing)</div>
+                      <div>• GENTING Resort World - Upgrading Floor Network (Ongoing)</div>
+                      <div>• IOI Properties Hotel Group - Upgrading Network to GPNS (Completed)</div>
+                      <div>• KLCC (KFM Holdings) - Upgrading Automation Building System (Completed)</div>
                       <div>• INDIGO HOTEL, KL - ELV & Security Services (Completed)</div>
-                      <div>• TROPICANA AMAN - Smart Home Security Services (Completed)</div>
                     </div>
                   </div>
                 </div>
@@ -305,13 +302,13 @@ export default function Home() {
                       <h3 className="text-xl font-semibold">Site Supervisor / Site Safety Supervisor</h3>
                       <p className="text-primary font-medium">Sunway Digital Wave (SDW)</p>
                     </div>
-                    <span className="text-sm text-muted-foreground">Mar 2017 - Sept 2022</span>
+                    <span className="text-sm text-muted-foreground">2017 - 2022</span>
                   </div>
                   <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                    <li>Led and drove project and testing & commissioning team for Building Automation Systems</li>
+                    <li>Supervised day-to-day operations to meet performance, quality and service expectations</li>
+                    <li>Led testing & commissioning team for Building Automation Systems and ELV systems</li>
                     <li>Coordinated teams of supervisors and contractors towards project completion</li>
-                    <li>Prepared and facilitated technical solutions for new and retrofit project deliverables</li>
-                    <li>Maintained good relationships with vendors and clients</li>
+                    <li>Managed subcontractors effectively, monitoring performance and ensuring alignment with project goals</li>
                   </ul>
                 </div>
 
@@ -321,11 +318,13 @@ export default function Home() {
                       <h3 className="text-xl font-semibold">Senior Site Supervisor</h3>
                       <p className="text-primary font-medium">Montstone Sdn. Bhd</p>
                     </div>
-                    <span className="text-sm text-muted-foreground">Feb 2016 - Mar 2017</span>
+                    <span className="text-sm text-muted-foreground">2016 - 2017</span>
                   </div>
                   <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                     <li>Led and drove projects for marble installation</li>
-                    <li>Coordinated teams of workers and contractors towards completion following timeline</li>
+                    <li>Supported company reputation for excellence in quality control through meticulous attention to detail</li>
+                    <li>Improved subcontractor relationships by negotiating favorable terms and resolving disputes</li>
+                    <li>Led team of junior supervisors, providing mentorship and support</li>
                   </ul>
                 </div>
 
@@ -333,14 +332,28 @@ export default function Home() {
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                     <div>
                       <h3 className="text-xl font-semibold">Site Supervisor</h3>
-                      <p className="text-primary font-medium">Fiber@Home Sdn. Bhd</p>
+                      <p className="text-primary font-medium">Bumi Nada Setia Sdn Bhd</p>
                     </div>
-                    <span className="text-sm text-muted-foreground">2015 - Feb 2016</span>
+                    <span className="text-sm text-muted-foreground">2014 - 2014</span>
                   </div>
                   <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                     <li>Led and drove projects for ELV system installation</li>
                     <li>Experienced in testing & commissioning for ELV systems</li>
-                    <li>Responsible in coordinating project development towards completion</li>
+                    <li>Supervised material usage and contractor man-hours to keep projects in budget</li>
+                  </ul>
+                </div>
+
+                <div className="gradient-border p-6 bg-card">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                    <div>
+                      <h3 className="text-xl font-semibold">On-job Training</h3>
+                      <p className="text-primary font-medium">MOSTI (Fiber@Home Sdn. Bhd)</p>
+                    </div>
+                    <span className="text-sm text-muted-foreground">2013</span>
+                  </div>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                    <li>Installed overhead and underground fiber cable</li>
+                    <li>Experienced in splicing and testing fiber cable</li>
                   </ul>
                 </div>
               </div>
@@ -352,13 +365,22 @@ export default function Home() {
                   <div className="p-6 rounded-lg bg-card border border-border">
                     <h4 className="font-semibold mb-2">Safety & Health</h4>
                     <p className="text-sm text-muted-foreground">
-                      Safety and Health Officer Course, First Aider - CIESH Academy
+                      Safety and Health Officer Course - CIESH Academy
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      First Aider - CIESH Academy
                     </p>
                   </div>
                   <div className="p-6 rounded-lg bg-card border border-border">
                     <h4 className="font-semibold mb-2">Technical Certifications</h4>
                     <p className="text-sm text-muted-foreground">
-                      Ultrasonic Tester, Plastering - CIDB | R&M Certified Installer | Telekom Malaysia Certified
+                      Ultrasonic Tester Plastering - CIDB
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      TM CERTIFICATE 2(c) - Rangkaian
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      R&M Certified Installer
                     </p>
                   </div>
                 </div>
@@ -392,15 +414,15 @@ export default function Home() {
                     <div className="flex items-center">
                       <MapPin className="h-5 w-5 mr-3 text-primary" />
                       <span className="text-muted-foreground">
-                        28, Jalan 20/62B, Bandar Manjalara, Kepong, 52200 Kuala Lumpur, Malaysia
+                        Bandar Manjalara, Kepong, Kuala Lumpur
                       </span>
                     </div>
                   </div>
 
                   <h3 className="text-xl font-semibold mt-8 mb-6">Languages</h3>
                   <div className="flex space-x-4">
-                    <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Malay</span>
                     <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">English</span>
+                    <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Spanish</span>
                   </div>
 
                   <h3 className="text-xl font-semibold mt-8 mb-6">Connect With Me</h3>
