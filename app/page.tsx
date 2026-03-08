@@ -43,16 +43,11 @@ export default function Home() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    console.log("Submitting");
 
     try {
-      await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ name, email, message }),
-      });
+      // In a real implementation, you would send this data to your backend
+      // For now, we'll simulate a successful submission
+      await new Promise((resolve) => setTimeout(resolve, 1000))
 
       toast({
         title: "Message sent!",
@@ -118,7 +113,7 @@ export default function Home() {
               Contact
             </button>
             <Button asChild size="sm">
-              <a href="/CV_nizam.pdf" download>
+              <a href="/resume.pdf" download>
                 <Download className="mr-2 h-4 w-4" />
                 Resume
               </a>
@@ -180,7 +175,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/20">
-                <Image src="/professional-headshot-of-malaysian-engineer.png" alt="Muhammad Nizam" fill className="object-cover" priority />
+                <Image src="/professional-headshot-of-malaysian-engineer.jpg" alt="Muhammad Nizam" fill className="object-cover" priority />
               </div>
             </div>
           </div>
